@@ -1,0 +1,22 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+#pragma once
+/* Single-threaded freestanding std::atomic shim for wasm32 AudioWorklet builds:
+ * one audio thread owns each engine, so plain loads and stores are enough. */
+namespace std {
+enum memory_order { memory_order_relaxed, memory_order_acquire, memory_order_release, memory_order_seq_cst };
+template <typename T>
+class atomic {
+    T val{};
+public:
+    atomic() = default;
+    constexpr atomic(T v) : val(v) {}
+    atomic(const atomic &) = delete;
+    atomic &operator=(const atomic &) = delete;
+    T load(memory_order = memory_order_seq_cst) const { return val; }
+    void store(T v, memory_order = memory_order_seq_cst) { val = v; }
+    T exchange(T v, memory_order = memory_order_seq_cst) { T old = val; val = v; return old; }
+    T fetch_add(T d, memory_order = memory_order_seq_cst) { T old = val; val = old + d; return old; }
+    operator T() const { return val; }
+    T operator=(T v) { val = v; return v; }
+};
+}

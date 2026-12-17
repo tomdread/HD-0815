@@ -1,0 +1,43 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+#pragma once
+#include <math.h>
+namespace std {
+inline float sin(float x) { return ::sinf(x); }
+inline double sin(double x) { return ::sin(x); }
+inline float cos(float x) { return ::cosf(x); }
+inline double cos(double x) { return ::cos(x); }
+inline float tan(float x) { return ::tanf(x); }
+inline double tan(double x) { return ::tan(x); }
+inline float tanh(float x) { return ::tanhf(x); }
+inline double tanh(double x) { return ::tanh(x); }
+inline float cosh(float x) { return ::coshf(x); }
+inline double cosh(double x) { return ::cosh(x); }
+inline float exp(float x) { return ::expf(x); }
+inline double exp(double x) { return ::exp(x); }
+inline float exp2(float x) { return ::exp2f(x); }
+inline double exp2(double x) { return ::exp2(x); }
+inline float log(float x) { return ::logf(x); }
+inline double log(double x) { return ::log(x); }
+inline float log10(float x) { return ::log10f(x); }
+inline double log10(double x) { return ::log10(x); }
+inline float pow(float x, float y) { return ::powf(x, y); }
+inline double pow(double x, double y) { return ::pow(x, y); }
+inline float sqrt(float x) { return ::sqrtf(x); }
+inline double sqrt(double x) { return ::sqrt(x); }
+inline float fabs(float x) { return ::fabsf(x); }
+inline double fabs(double x) { return ::fabs(x); }
+inline float floor(float x) { return ::floorf(x); }
+inline double floor(double x) { return ::floor(x); }
+inline float ceil(float x) { return ::ceilf(x); }
+inline double ceil(double x) { return ::ceil(x); }
+inline float round(float x) { return ::roundf(x); }
+inline double round(double x) { return ::round(x); }
+inline long lround(float x) { return ::lroundf(x); }
+inline long lround(double x) { return ::lround(x); }
+inline float copysign(float x, float y) { return ::copysignf(x, y); }
+inline double copysign(double x, double y) { return ::copysign(x, y); }
+}
+// Engine loop positions and clock phases always have a positive divisor.
+namespace std {
+inline double fmod(double x, double y) { return x - __builtin_trunc(x / y) * y; }
+}

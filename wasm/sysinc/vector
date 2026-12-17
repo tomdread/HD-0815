@@ -1,0 +1,50 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+#pragma once
+#include <stddef.h>
+#include <stdlib.h>
+
+// Single-threaded C++ subset for the BBD delay line, the wavetable builder and
+// the (unused in the browser) trigger log. Elements are constructed and
+// destroyed in place.
+inline void *operator new(size_t, void *p) noexcept { return p; }
+namespace std {
+template<class T> class vector {
+    T *p = nullptr;
+    size_t n = 0, cap = 0;
+    void reserve(size_t count) {
+        if (count <= cap) return;
+        auto next = static_cast<T *>(::malloc(count * sizeof(T)));
+        if (!next) __builtin_trap();
+        for (size_t i = 0; i < n; ++i) {
+            new (next + i) T(p[i]);
+            p[i].~T();
+        }
+        ::free(p);
+        p = next;
+        cap = count;
+    }
+public:
+    vector() = default;
+    vector(size_t count, const T &value) { assign(count, value); }
+    vector(const vector &) = delete;
+    vector &operator=(const vector &) = delete;
+    ~vector() { clear(); ::free(p); }
+    void clear() { while (n) p[--n].~T(); }
+    void assign(size_t count, const T &value) {
+        clear();
+        reserve(count);
+        while (n < count) push_back(value);
+    }
+    void push_back(const T &value) {
+        if (n == cap) reserve(cap ? 2 * cap : 8);
+        new (p + n++) T(value);
+    }
+    size_t size() const { return n; }
+    T *begin() { return p; }
+    T *end() { return p + n; }
+    const T *begin() const { return p; }
+    const T *end() const { return p + n; }
+    T &operator[](size_t i) { return p[i]; }
+    const T &operator[](size_t i) const { return p[i]; }
+};
+}

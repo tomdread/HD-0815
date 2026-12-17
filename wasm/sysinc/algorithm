@@ -1,0 +1,16 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+#pragma once
+namespace std {
+template <typename T>
+constexpr const T &min(const T &a, const T &b) {
+    return (b < a) ? b : a;
+}
+template <typename T>
+constexpr const T &max(const T &a, const T &b) {
+    return (a < b) ? b : a;
+}
+template <typename It, typename T>
+void fill(It first, It last, const T &value) {
+    for (; first != last; ++first) *first = value;
+}
+}
